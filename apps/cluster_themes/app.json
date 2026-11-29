@@ -1,10 +1,11 @@
 {
   "id": "cluster_themes",
   "title": "Cluster Themes",
-  "description": "Redraws the instrument cluster: GT3 race dash, M-style, Sport, Minimal, Roadster, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles) or Ribbon (with holiday editions), with shift lights, boost, temps, tyres, a G-meter and a 0-60 timer",
-  "version": "0.17.4",
+  "description": "Redraws the instrument cluster: GT3 race dash, M-style, M view, Vector (with a music panel), Sport, Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles) or Ribbon (with holiday editions), with shift lights, boost, temps, tyres, a G-meter and a 0-60 timer",
+  "version": "0.19.11",
   "vendor": "custom",
   "loggingId": "OAC1",
+  "autostart": true,
   "iconGlyph": "CLU",
   "shared": [
     "hud.js",
@@ -75,8 +76,14 @@
     },
     "de.bmw.infotainment.misc.MDrive": {
       "dataDisplayGearbox": "s",
-      "statusMSystem": "rs",
-      "_optional": "S or M next to the gear; statusMSystem for the drive mode check (issue #8)"
+      "controlDisplayMSystems": "rs",
+      "_optional": "S or M next to the gear; controlDisplayMSystems: an M car's drive mode (issue #8)"
+    },
+    "de.bmw.infotainment.hmi.hmimediastate.HmiMediaState": {
+      "_instances": "HMI_CID",
+      "playerMetadata": "rs",
+      "trackProgress": "rs",
+      "_optional": "now playing (title, artist, progress) in the Vector theme's music panel"
     },
     "de.bmw.infotainment.vehicle.TPMS": {
       "statusTyrePressure": "rs",
@@ -124,12 +131,12 @@
           "M"
         ],
         [
-          "m_waze",
-          "M + Waze map"
+          "mview",
+          "M view"
         ],
         [
-          "f90",
-          "M view (M5 F90 / M3)"
+          "vector",
+          "Vector"
         ],
         [
           "sport",
@@ -138,10 +145,6 @@
         [
           "minimal",
           "Minimal"
-        ],
-        [
-          "roadster",
-          "Roadster"
         ],
         [
           "track",
@@ -206,12 +209,12 @@
           "M"
         ],
         [
-          "m_waze",
-          "M + Waze map"
+          "mview",
+          "M view"
         ],
         [
-          "f90",
-          "M view (M5 F90 / M3)"
+          "vector",
+          "Vector"
         ],
         [
           "sport",
@@ -220,10 +223,6 @@
         [
           "minimal",
           "Minimal"
-        ],
-        [
-          "roadster",
-          "Roadster"
         ],
         [
           "track",
@@ -274,12 +273,12 @@
           "M"
         ],
         [
-          "m_waze",
-          "M + Waze map"
+          "mview",
+          "M view"
         ],
         [
-          "f90",
-          "M view (M5 F90 / M3)"
+          "vector",
+          "Vector"
         ],
         [
           "sport",
@@ -288,10 +287,6 @@
         [
           "minimal",
           "Minimal"
-        ],
-        [
-          "roadster",
-          "Roadster"
         ],
         [
           "track",
@@ -342,12 +337,12 @@
           "M"
         ],
         [
-          "m_waze",
-          "M + Waze map"
+          "mview",
+          "M view"
         ],
         [
-          "f90",
-          "M view (M5 F90 / M3)"
+          "vector",
+          "Vector"
         ],
         [
           "sport",
@@ -356,10 +351,6 @@
         [
           "minimal",
           "Minimal"
-        ],
-        [
-          "roadster",
-          "Roadster"
         ],
         [
           "track",
@@ -392,6 +383,154 @@
       ]
     },
     {
+      "key": "inHybrid",
+      "label": "In Hybrid",
+      "type": "choice",
+      "default": "same",
+      "options": [
+        [
+          "same",
+          "Same as the drive mode"
+        ],
+        [
+          "off",
+          "Off (BMW's own cluster)"
+        ],
+        [
+          "gt3",
+          "GT3"
+        ],
+        [
+          "m",
+          "M"
+        ],
+        [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
+        ],
+        [
+          "sport",
+          "Sport"
+        ],
+        [
+          "minimal",
+          "Minimal"
+        ],
+        [
+          "track",
+          "Track"
+        ],
+        [
+          "drag",
+          "Drag"
+        ],
+        [
+          "rally",
+          "Rally"
+        ],
+        [
+          "retro80s",
+          "Retro 80s"
+        ],
+        [
+          "cruise",
+          "Cruise"
+        ],
+        [
+          "dyno",
+          "Dyno"
+        ],
+        [
+          "ribbon",
+          "Ribbon"
+        ]
+      ]
+    },
+    {
+      "key": "inElectric",
+      "label": "In Electric",
+      "type": "choice",
+      "default": "same",
+      "options": [
+        [
+          "same",
+          "Same as the drive mode"
+        ],
+        [
+          "off",
+          "Off (BMW's own cluster)"
+        ],
+        [
+          "gt3",
+          "GT3"
+        ],
+        [
+          "m",
+          "M"
+        ],
+        [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
+        ],
+        [
+          "sport",
+          "Sport"
+        ],
+        [
+          "minimal",
+          "Minimal"
+        ],
+        [
+          "track",
+          "Track"
+        ],
+        [
+          "drag",
+          "Drag"
+        ],
+        [
+          "rally",
+          "Rally"
+        ],
+        [
+          "retro80s",
+          "Retro 80s"
+        ],
+        [
+          "cruise",
+          "Cruise"
+        ],
+        [
+          "dyno",
+          "Dyno"
+        ],
+        [
+          "ribbon",
+          "Ribbon"
+        ]
+      ]
+    },
+    {
+      "key": "keepStrip",
+      "label": "Leave BMW's bottom strip clear",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "autoStart",
+      "label": "Start with the car",
+      "type": "bool",
+      "default": true
+    },
+    {
       "key": "mapInTheme",
       "label": "Show Waze map inside the theme",
       "type": "bool",
@@ -410,6 +549,66 @@
         [
           "metric",
           "km/h, °C, bar"
+        ]
+      ]
+    },
+    {
+      "key": "tempUnits",
+      "label": "Temperature",
+      "type": "choice",
+      "default": "speed",
+      "options": [
+        [
+          "speed",
+          "Match speed"
+        ],
+        [
+          "c",
+          "°C"
+        ],
+        [
+          "f",
+          "°F"
+        ]
+      ]
+    },
+    {
+      "key": "pressureUnits",
+      "label": "Pressure",
+      "type": "choice",
+      "default": "speed",
+      "options": [
+        [
+          "speed",
+          "Match speed"
+        ],
+        [
+          "bar",
+          "bar"
+        ],
+        [
+          "psi",
+          "psi"
+        ]
+      ]
+    },
+    {
+      "key": "powerUnits",
+      "label": "Power",
+      "type": "choice",
+      "default": "speed",
+      "options": [
+        [
+          "speed",
+          "Match speed"
+        ],
+        [
+          "hp",
+          "hp"
+        ],
+        [
+          "kw",
+          "kW"
         ]
       ]
     },
@@ -724,12 +923,6 @@
       "label": "Show boost",
       "type": "bool",
       "default": true
-    },
-    {
-      "key": "stripClear",
-      "label": "Leave BMW's bottom strip clear",
-      "type": "bool",
-      "default": false
     },
     {
       "key": "cameraNotch",

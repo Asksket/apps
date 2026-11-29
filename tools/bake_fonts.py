@@ -39,6 +39,9 @@ HUD_FONTS = [
     # Retro: seven-segment digits (DSEG7 Classic, SIL OFL; the unlit 8s behind are the same font in "track")
     ('d7_hero', 'DSEG7Classic-Bold.ttf', 76, DIGITS + 'PRN-', 0, None, {'R': 'r', 'N': 'n'}),   # r and n: seven segments can't draw R or N
     ('d7_mid', 'DSEG7Classic-Bold.ttf', 26, DIGITS + '-.:'),
+    # Vector: now playing (any printable ASCII: a song's text is folded to it, hud.js mediaText)
+    ('np_title', 'BarlowSemiCondensed-SemiBold.ttf', 22, ''.join(chr(i) for i in range(32, 127))),
+    ('np_small', 'Barlow-Medium.ttf', 16, ''.join(chr(i) for i in range(32, 127))),
 ]
 # Cluster Themes, 1920x720 LCD. GT3: the race-dash look, Barlow Condensed.
 CLUSTER_FONTS = [
@@ -57,7 +60,7 @@ CLUSTER_FONTS = [
     ('m_gl', 'Orbitron[wght].ttf', 25, DIGITS + '/.-', 0, 'Black', {'0': 'O'}),
     ('m_val', 'Barlow-Medium.ttf', 54, DIGITS + ':+-.'),
     ('m_mid', 'Orbitron[wght].ttf', 34, DIGITS + ':+-.', 0, 'Bold', {'0': 'O'}),
-    ('m_tyre', 'Orbitron[wght].ttf', 25, DIGITS + '.-', 0, 'Bold', {'0': 'O'}),
+    ('m_tyre', 'Orbitron[wght].ttf', 25, DIGITS + '.-:', 0, 'Bold', {'0': 'O'}),   # ':' for M's map-view clock (fit)
     ('m_unit', 'Barlow-Medium.ttf', 30, LOWER + UPPER + '°/-.'),
     ('m_label', 'Orbitron[wght].ttf', 20, UPPER + DIGITS + ' -/%°', 0, 'Bold'),   # digits, / % °: the M readout slots' names and units
     ('m_tiny', 'Barlow-Medium.ttf', 26, LOWER + DIGITS + 'CF./ -°'),
@@ -71,14 +74,18 @@ CLUSTER_FONTS = [
     ('s_unit', 'Barlow-Medium.ttf', 24, LOWER + UPPER + DIGITS + '°/-. '),
     ('s_label', 'BarlowSemiCondensed-SemiBold.ttf', 30, UPPER + DIGITS + ' .'),
     ('s_gl', 'Michroma-Regular.ttf', 21, DIGITS + '/', 1),
+    # Vector: the music panel's song title and artist (any printable ASCII: a song's text is folded to it, hud.js
+    # mediaText), the ring gauges' numbers and labels, the track time
+    ('v_title', 'BarlowSemiCondensed-SemiBold.ttf', 38, ''.join(chr(i) for i in range(32, 127))),
+    ('v_artist', 'Barlow-Medium.ttf', 26, ''.join(chr(i) for i in range(32, 127))),
+    ('v_val', 'Michroma-Regular.ttf', 22, DIGITS + '.-+', 1),
+    ('v_label', 'BarlowSemiCondensed-SemiBold.ttf', 19, UPPER + LOWER + DIGITS + ' °%/.-'),
+    ('v_time', 'Michroma-Regular.ttf', 16, DIGITS + ':-', 1),
     # Minimal: one huge speed, the gear, small print
     ('n_speed', 'BarlowSemiCondensed-Medium.ttf', 260, DIGITS + '-'),
     ('n_gear', 'BarlowSemiCondensed-SemiBold.ttf', 110, DIGITS + 'PRNDSM-'),
     ('n_unit', 'Barlow-Medium.ttf', 34, LOWER + UPPER + '/'),
-    # Roadster: dial numbers, readouts, the chrome gear
-    ('r_num', 'BarlowSemiCondensed-SemiBold.ttf', 36, DIGITS),
-    ('r_val', 'BarlowSemiCondensed-Medium.ttf', 58, DIGITS + '.:-+°'),
-    ('r_gear', 'BarlowCondensed-Bold.ttf', 170, DIGITS + 'PRNDSM-'),
+    # Cruise and Minimal labels (r_label: the Roadster theme's, kept when Roadster was removed in 0.17.8)
     ('r_label', 'BarlowSemiCondensed-SemiBold.ttf', 24, UPPER + LOWER + DIGITS + '/°%.: -'),
     # Drag: the 0-60 clock
     ('timer', 'BarlowCondensed-Bold.ttf', 220, DIGITS + '.-'),
@@ -100,12 +107,6 @@ CLUSTER_FONTS = [
     ('b_unit', 'Outfit[wght].ttf', 26, UPPER + LOWER + '/', 0, 'Medium'),
     ('b_gear', 'Outfit[wght].ttf', 32, DIGITS + 'PRNDSM-', 0, 'SemiBold'),
     ('b_scale', 'Outfit[wght].ttf', 20, DIGITS, 0, 'Medium'),
-    # M view (f90): the M view's wide square numbers, the speed and the gear: Michroma, thickened
-    ('f_num', 'Michroma-Regular.ttf', 28, DIGITS + '/', 1),
-    ('f_speed', 'Michroma-Regular.ttf', 80, DIGITS + '-', 3),
-    ('f_gear', 'Michroma-Regular.ttf', 80, DIGITS + 'PRNDSM-', 3),
-    ('f_unit', 'BarlowSemiCondensed-Medium.ttf', 28, LOWER + UPPER + DIGITS + '°/-.x '),
-    ('f_lbl', 'BarlowCondensed-SemiBold.ttf', 23, UPPER + DIGITS + ' .'),
 ]
 FONTS = {'idrive_hud_widgets': HUD_FONTS, 'cluster_themes': CLUSTER_FONTS}
 PAD = 2

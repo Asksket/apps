@@ -1,10 +1,11 @@
 {
   "id": "idrive_hud_widgets",
   "title": "HUD Widgets",
-  "description": "Gear, shift lights, boost, oil, coolant and intake temperatures, a G-meter and trip figures on the windshield HUD, in Classic, M or Night themes",
-  "version": "0.14.0",
+  "description": "Gear, shift lights, boost, oil, coolant and intake temperatures, a G-meter, trip figures and the song playing on the windshield HUD, in Classic, M or Night themes",
+  "version": "0.15.10",
   "vendor": "custom",
   "loggingId": "OAH1",
+  "autostart": true,
   "iconGlyph": "HUD",
   "shared": [
     "hud.js",
@@ -54,6 +55,10 @@
       "statusActualValueTorque2": "rs",
       "statusFESVehicleDynamicSwitchHMI": "rs"
     },
+    "de.bmw.infotainment.misc.MDrive": {
+      "controlDisplayMSystems": "rs",
+      "_optional": "an M car's drive mode (issue #8)"
+    },
     "de.bmw.infrastructure.VehicleInformation": {
       "statusGearboxDrive": "s",
       "DataPowerTrain2": "s"
@@ -102,6 +107,12 @@
       "_optional": "directions on the HUD: whether Android Auto is guiding",
       "_instances": "AndroidAutoProjectedManagerInst1",
       "projectedGuidanceActive": "rs"
+    },
+    "de.bmw.infotainment.hmi.hmimediastate.HmiMediaState": {
+      "_instances": "HMI_CID",
+      "playerMetadata": "rs",
+      "trackProgress": "rs",
+      "_optional": "now playing (title, artist, progress) in the Vector layout"
     },
     "de.bmw.infrastructure.VehicleCondition": {
       "VehicleCondition": "s",
@@ -173,6 +184,14 @@
           "Retro"
         ],
         [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
+        ],
+        [
           "grid",
           "Calibration grid"
         ],
@@ -237,6 +256,14 @@
         [
           "retro",
           "Retro"
+        ],
+        [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
         ]
       ]
     },
@@ -289,6 +316,14 @@
         [
           "retro",
           "Retro"
+        ],
+        [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
         ]
       ]
     },
@@ -341,6 +376,14 @@
         [
           "retro",
           "Retro"
+        ],
+        [
+          "mview",
+          "M view"
+        ],
+        [
+          "vector",
+          "Vector"
         ]
       ]
     },
@@ -1008,6 +1051,12 @@
           "Off"
         ]
       ]
+    },
+    {
+      "key": "autoStart",
+      "label": "Start with the car",
+      "type": "bool",
+      "default": true
     },
     {
       "key": "demo",
